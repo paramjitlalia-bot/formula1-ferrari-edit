@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Ferrari Theme Custom Styles */
+:root {
+  --ferrari-red: #DC0000;
+  --ferrari-red-dark: #A80000;
+  --ferrari-yellow: #FFF200;
+  --ferrari-black: #0D0D0D;
+  --ferrari-gray: #1A1A1A;
+}
+
+/* Custom animations */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(220, 0, 0, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(220, 0, 0, 0.8);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes speed-lines {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-speed-lines {
+  animation: speed-lines 1s linear infinite;
+}
+
+/* Gradient backgrounds */
+.bg-ferrari-gradient {
+  background: linear-gradient(135deg, #DC0000 0%, #A80000 50%, #0D0D0D 100%);
+}
+
+.bg-carbon-fiber {
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px);
+  background-color: #0D0D0D;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(13, 13, 13, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Racing stripe */
+.racing-stripe {
+  position: relative;
+}
+
+.racing-stripe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #DC0000 0%, #FFF200 50%, #DC0000 100%);
+}
