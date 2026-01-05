@@ -224,6 +224,59 @@ export default function Navbar() {
                                 </Link>
                             );
                         })}
+
+                        {/* Admin Section */}
+                        <div className="text-xs text-gray-500 uppercase tracking-wider px-4 py-2 mt-4">Admin</div>
+                        {isAuthenticated ? (
+                            <>
+                                {adminNavItems.map((item) => {
+                                    const Icon = item.icon;
+                                    const isActive = location.pathname === item.path;
+                                    return (
+                                        <Link
+                                            key={item.path}
+                                            to={item.path}
+                                            onClick={() => setMobileOpen(false)}
+                                            className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${isActive
+                                                ? 'bg-[#DC0000] text-white'
+                                                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                                                }`}
+                                        >
+                                            <Icon size={20} />
+                                            <div>
+                                                <div>{item.label}</div>
+                                                <div className="text-xs text-gray-400 font-normal">{item.description}</div>
+                                            </div>
+                                        </Link>
+                                    );
+                                })}
+                                <button
+                                    onClick={() => {
+                                        logout();
+                                        setMobileOpen(false);
+                                    }}
+                                    className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-gray-300 hover:text-white hover:bg-red-500/10"
+                                >
+                                    <LogOut size={20} />
+                                    <div>
+                                        <div className="text-red-400">Logout</div>
+                                        <div className="text-xs text-gray-400 font-normal">Sign out of admin</div>
+                                    </div>
+                                </button>
+                            </>
+                        ) : (
+                            <Link
+                                to="/admin/login"
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-gray-300 hover:text-white hover:bg-white/10"
+                            >
+                                <Shield size={20} />
+                                <div>
+                                    <div>Admin Login</div>
+                                    <div className="text-xs text-gray-400 font-normal">Access control panel</div>
+                                </div>
+                            </Link>
+                        )}
                     </div>
                 </div>
             )}
