@@ -109,10 +109,11 @@ export default function Navbar() {
                                             );
                                         })}
 
-                                        {/* Admin Section - Only shown when authenticated */}
-                                        {isAuthenticated && (
+                                        {/* Admin Section */}
+                                        <div className="border-t border-white/10 my-2"></div>
+
+                                        {isAuthenticated ? (
                                             <>
-                                                <div className="border-t border-white/10 my-2"></div>
                                                 {adminNavItems.map((item) => {
                                                     const Icon = item.icon;
                                                     const isActive = location.pathname === item.path;
@@ -148,6 +149,18 @@ export default function Navbar() {
                                                     </div>
                                                 </button>
                                             </>
+                                        ) : (
+                                            <Link
+                                                to="/admin/login"
+                                                onClick={() => setMoreOpen(false)}
+                                                className="flex items-center gap-3 px-4 py-3 hover:bg-[#DC0000]/10 transition-colors"
+                                            >
+                                                <Shield size={18} className="text-[#DC0000]" />
+                                                <div>
+                                                    <div className="text-sm font-medium text-white">Admin Login</div>
+                                                    <div className="text-xs text-gray-400">Access control panel</div>
+                                                </div>
+                                            </Link>
                                         )}
                                     </div>
                                 </>
