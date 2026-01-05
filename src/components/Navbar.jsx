@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Users, Image, Calendar, Trophy, Heart, BookOpen, Target, ChevronDown, MessageSquare } from 'lucide-react';
+import { Menu, X, Home, Users, Image, Calendar, Trophy, Heart, BookOpen, Target, ChevronDown, MessageSquare, Shield } from 'lucide-react';
 import { useState } from 'react';
 
 const mainNavItems = [
@@ -15,6 +15,7 @@ const moreNavItems = [
     { path: '/history', label: 'Legends', icon: BookOpen, description: 'Ferrari history' },
     { path: '/journey', label: 'The Journey', icon: Target, description: 'What it takes' },
     { path: '/gallery', label: 'Gallery', icon: Image, description: 'Photos & videos' },
+    { path: '/admin/messages', label: 'Admin Panel', icon: Shield, description: 'Manage messages' },
 ];
 
 export default function Navbar() {

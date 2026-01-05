@@ -10,6 +10,7 @@ import LifestylePage from './pages/LifestylePage';
 import HistoryPage from './pages/HistoryPage';
 import JourneyPage from './pages/JourneyPage';
 import FanMessagesPage from './pages/FanMessagesPage';
+import AdminMessagesPage from './pages/AdminMessagesPage';
 import './index.css';
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/journey" element={<JourneyPage />} />
           <Route path="/fan-messages" element={<FanMessagesPage />} />
+          <Route path="/admin/messages" element={<AdminMessagesPage />} />
         </Routes>
       </Layout>
     </Router>
