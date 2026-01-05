@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Shield, Trash2, Eye, EyeOff, Star, Copy, Filter, Search, Calendar, User, Mail } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const drivers = [
     { id: 'leclerc', name: 'Charles Leclerc', number: 16, emoji: '👑' },
@@ -7,6 +9,8 @@ const drivers = [
 ];
 
 export default function AdminMessagesPage() {
+    const navigate = useNavigate();
+    const { isAuthenticated, isLoading } = useAuth();
     const [messages, setMessages] = useState([]);
     const [filteredMessages, setFilteredMessages] = useState([]);
     const [filters, setFilters] = useState({
@@ -22,6 +26,13 @@ export default function AdminMessagesPage() {
         leclerc: 0,
         hamilton: 0,
     });
+
+    // Redirect to login if not authenticated
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated) {
+            navigate('/admin/login');
+        }
+    }, [isAuthenticated, isLoading, navigate]);
 
     // Load messages from localStorage
     useEffect(() => {

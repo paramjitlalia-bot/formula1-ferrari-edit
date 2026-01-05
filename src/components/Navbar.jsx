@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Users, Image, Calendar, Trophy, Heart, BookOpen, Target, ChevronDown, MessageSquare, Shield } from 'lucide-react';
+import { Menu, X, Home, Users, Image, Calendar, Trophy, Heart, BookOpen, Target, ChevronDown, MessageSquare, Shield, LogOut } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 const mainNavItems = [
     { path: '/', label: 'Home', icon: Home },
@@ -15,6 +16,9 @@ const moreNavItems = [
     { path: '/history', label: 'Legends', icon: BookOpen, description: 'Ferrari history' },
     { path: '/journey', label: 'The Journey', icon: Target, description: 'What it takes' },
     { path: '/gallery', label: 'Gallery', icon: Image, description: 'Photos & videos' },
+];
+
+const adminNavItems = [
     { path: '/admin/messages', label: 'Admin Panel', icon: Shield, description: 'Manage messages' },
 ];
 
@@ -22,8 +26,10 @@ export default function Navbar() {
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
+    const { isAuthenticated, logout } = useAuth();
 
-    const isMoreActive = moreNavItems.some(item => location.pathname === item.path);
+    const isMoreActive = moreNavItems.some(item => location.pathname === item.path) ||
+        (isAuthenticated && adminNavItems.some(item => location.pathname === item.path));
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 glass racing-stripe">
@@ -102,6 +108,47 @@ export default function Navbar() {
                                                 </Link>
                                             );
                                         })}
+
+                                        {/* Admin Section - Only shown when authenticated */}
+                                        {isAuthenticated && (
+                                            <>
+                                                <div className="border-t border-white/10 my-2"></div>
+                                                {adminNavItems.map((item) => {
+                                                    const Icon = item.icon;
+                                                    const isActive = location.pathname === item.path;
+                                                    return (
+                                                        <Link
+                                                            key={item.path}
+                                                            to={item.path}
+                                                            onClick={() => setMoreOpen(false)}
+                                                            className={`flex items-center gap-3 px-4 py-3 hover:bg-[#DC0000]/10 transition-colors ${isActive ? 'bg-[#DC0000]/20' : ''
+                                                                }`}
+                                                        >
+                                                            <Icon size={18} className="text-[#DC0000]" />
+                                                            <div>
+                                                                <div className={`text-sm font-medium ${isActive ? 'text-[#DC0000]' : 'text-white'}`}>
+                                                                    {item.label}
+                                                                </div>
+                                                                <div className="text-xs text-gray-400">{item.description}</div>
+                                                            </div>
+                                                        </Link>
+                                                    );
+                                                })}
+                                                <button
+                                                    onClick={() => {
+                                                        logout();
+                                                        setMoreOpen(false);
+                                                    }}
+                                                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-500/10 transition-colors"
+                                                >
+                                                    <LogOut size={18} className="text-red-400" />
+                                                    <div>
+                                                        <div className="text-sm font-medium text-red-400">Logout</div>
+                                                        <div className="text-xs text-gray-400">Sign out of admin</div>
+                                                    </div>
+                                                </button>
+                                            </>
+                                        )}
                                     </div>
                                 </>
                             )}

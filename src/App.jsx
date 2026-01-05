@@ -11,27 +11,32 @@ import HistoryPage from './pages/HistoryPage';
 import JourneyPage from './pages/JourneyPage';
 import FanMessagesPage from './pages/FanMessagesPage';
 import AdminMessagesPage from './pages/AdminMessagesPage';
+import LoginPage from './pages/LoginPage';
+import { AuthProvider } from './context/AuthContext';
 import './index.css';
 
 function App() {
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/drivers" element={<DriversPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/races" element={<RacesPage />} />
-          <Route path="/standings" element={<StandingsPage />} />
-          <Route path="/calendar" element={<CalendarPage />} />
-          <Route path="/lifestyle" element={<LifestylePage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/journey" element={<JourneyPage />} />
-          <Route path="/fan-messages" element={<FanMessagesPage />} />
-          <Route path="/admin/messages" element={<AdminMessagesPage />} />
-        </Routes>
-      </Layout>
-    </Router>
+    <AuthProvider>
+      <Router>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/drivers" element={<DriversPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/races" element={<RacesPage />} />
+            <Route path="/standings" element={<StandingsPage />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/lifestyle" element={<LifestylePage />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/fan-messages" element={<FanMessagesPage />} />
+            <Route path="/admin/login" element={<LoginPage />} />
+            <Route path="/admin/messages" element={<AdminMessagesPage />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </AuthProvider>
   );
 }
 
